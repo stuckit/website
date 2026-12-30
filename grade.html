@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yeOs1PjUuTDAd/09wRC/RYK8qfrium6jASeiq4bt2Uk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://docs.google.com https://stuckit-grades.stuckit-grades.workers.dev; form-action 'self' https://docs.google.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="canonical" href="https://stuckit.golf/grade">
+<title>Grade 16 golf swings | Stuckit</title>
+<meta name="description" content="Watch 16 short golf swings and grade each one from 1 to 10. No app and no account.">
+
+<style>
+
+:root { --ground: #000; --ink: #fff; --ink-2: rgba(255,255,255,.78); --hair: rgba(255,255,255,.3); color-scheme: dark;
+  --face: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.5 var(--face); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1, h2 { font-weight: 600; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: 32px; line-height: 1.12; }
+.page { max-width: 30rem; min-height: 100%; margin: 0 auto; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px; }
+.page svg { height: 15px; width: auto; align-self: flex-start; }
+.page p { margin: 0; }
+.page ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.soft { color: var(--ink-2); }
+.wide { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; border-radius: 16px; background: var(--ink); color: var(--ground); font-weight: 600; font-size: 18px; text-decoration: none; }
+.wide:disabled { background: none; color: var(--ink-2); border: 1.5px solid var(--hair); cursor: default; }
+.line { background: none; color: var(--ink); border: 1.5px solid var(--ink); }
+.small { font-size: 15px; text-align: center; }
+#first { display: grid; gap: 10px; }
+#first h2 { font-size: 21px; }
+#first input[type=email] { font: inherit; width: 100%; min-height: 56px; padding: 0 16px; border-radius: 16px; border: 1.5px solid var(--ink); background: none; color: var(--ink); }
+.push { margin-top: auto; display: grid; gap: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 15px; color: var(--ink-2); }
+.links button, .links a { padding: 0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+#grade { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+#stage { flex: 1; min-height: 160px; position: relative; background: #000; }
+#stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#count { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 14px; padding: 5px 12px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; font-weight: 600; }
+#pause { position: absolute; top: calc(6px + env(safe-area-inset-top)); right: 8px; padding: 0 8px; color: #fff; font-size: 14px; font-weight: 600; }
+#pause span { padding: 5px 12px; border-radius: 99px; background: rgba(0,0,0,.6); }
+#play { position: absolute; inset: 0; width: 100%; color: #fff; font-weight: 600; font-size: 19px; background: rgba(0,0,0,.35); }
+#controls { width: 100%; max-width: 30rem; margin: 0 auto; padding: 12px 16px calc(6px + env(safe-area-inset-bottom)); }
+#ask { font-size: 19px; text-align: center; margin-bottom: 10px; outline: none; }
+#picks { display: grid; gap: 8px; }
+#picks button { border: 1.5px solid var(--hair); border-radius: 14px; min-height: 48px; padding: 0 4px; }
+#picks.ten { grid-template-columns: repeat(5, 1fr); }
+#picks.ten button { font-size: 20px; font-weight: 600; min-height: 52px; }
+#picks.two { grid-template-columns: 1fr 1fr; gap: 6px 8px; font-size: 16px; }
+#picks.two button { min-height: 44px; }
+#picks button[aria-pressed=true] { background: var(--ink); color: var(--ground); }
+@media (hover: hover) { #picks button:hover { border-color: var(--ink); } }
+#under { display: flex; justify-content: space-between; min-height: 44px; font-size: 16px; color: var(--ink-2); }
+#under button { padding: 0 6px; }
+#credits ul { gap: 14px; font-size: 15px; overflow-wrap: anywhere; }
+@media (max-height: 560px) { #picks.ten button { min-height: 44px; } #stage { min-height: 120px; } }
+
+#stage{background:var(--ground);margin:calc(50px + env(safe-area-inset-top)) auto 0;width:100%;max-width:30rem}
+#stage video{border-radius:22px;width:auto;height:100%;max-width:calc(100% - 32px);left:50%;transform:translateX(-50%);object-fit:cover;aspect-ratio:3/4}
+#count{top:-42px;left:16px;background:none;color:var(--ink);padding:0;font-size:17px}
+#pause{top:-51px;right:8px;color:var(--ink);font-size:17px}#pause span{background:none;padding:5px 8px}
+#bar{position:absolute;top:-10px;left:16px;right:16px;display:flex;gap:4px}
+#bar i{flex:1;height:4px;border-radius:2px;background:var(--hair)}#bar i.on{background:var(--ink)}
+#controls{padding-top:14px}#ask{font-size:22px;margin-bottom:12px}
+#picks.ten{gap:10px 14px;padding:0 6px}
+#picks.ten button{border-radius:50%;aspect-ratio:1;min-height:0;width:100%;max-width:58px;justify-self:center;font-size:21px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-color:transparent}
+#picks.two button{border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-color:transparent}
+#picks button[aria-pressed=true]{background:var(--ink)!important}
+#play{border-radius:22px;max-width:calc(100% - 32px);left:16px}
+
+#bar i{position:relative;overflow:hidden}#bar i.on{background:var(--hair)}
+#bar i::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#bar i.on::after{transform:none}
+#picks button,.wide{transition:transform .16s cubic-bezier(.2,1.6,.4,1),background-color .16s}
+#picks button:active{transform:scale(.86);background:var(--ink);color:var(--ground)}.wide:active{transform:scale(.97)}
+#picks button:disabled{opacity:.45;cursor:default}
+#gift{display:grid;justify-items:center;gap:8px;text-align:center;padding:30px 0 6px}
+#gift h2{font-size:28px;outline:none}
+#box{position:relative;width:148px;height:148px}
+#box svg{width:148px;height:148px;display:block;overflow:visible;align-self:auto}
+#lid{transform-box:fill-box;transform-origin:85% 100%}
+#box input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:manipulation}
+#box:focus-within{outline:3px solid var(--ink);outline-offset:4px;border-radius:16px}#box.open:focus-within{outline:0}
+#box b{position:absolute;left:50%;top:42%;width:8px;height:8px;margin:-4px;border-radius:2px;background:var(--ink);opacity:0;pointer-events:none}
+#box b:nth-of-type(3n){border-radius:50%}#box b:nth-of-type(4n){width:4px;height:14px}
+#box.open #lid{transform:translate(10px,-30px) rotate(24deg)}
+@media (prefers-reduced-motion: no-preference){
+  #box.shut svg{animation:drop .6s cubic-bezier(.2,1.5,.4,1) both,wiggle 2.4s 1s ease-in-out infinite}
+  #box.open #lid{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+  #box.open svg{animation:thump .35s ease-out}
+  #box.open b{animation:fly .9s cubic-bezier(.1,.7,.3,1) both}
+  .up{animation:up .45s cubic-bezier(.2,.9,.3,1) both}
+  #picks.fresh button{animation:up .22s calc(var(--n)*14ms) ease-out both}
+}
+@media (prefers-reduced-motion: reduce){#picks button,.wide,#bar i::after{transition:none}}
+@keyframes drop{from{transform:translateY(-60px) scale(.7);opacity:0}}
+@keyframes wiggle{0%,72%,100%{transform:none}78%{transform:rotate(-5deg)}84%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}95%{transform:rotate(2deg)}}
+@keyframes pop{from{transform:none}}
+@keyframes thump{40%{transform:scale(1.08,.92)}}
+@keyframes fly{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+
+</style>
+</head>
+<body>
+<main id="intro" class="page">
+  <svg viewBox="0 158 698 89" role="img" aria-label="Stuckit" fill="currentColor">
+      <path d="M32.04 160.60Q38.47 160.60 40.74 161.39Q43.02 162.18 44.40 162.21Q45.79 162.23 47.07 162.97Q48.36 163.72 50.24 164.16Q52.12 164.61 54.51 166.21Q56.91 167.82 56.07 170.59Q55.23 173.36 54.84 174.00Q54.44 174.64 52.09 173.19Q49.74 171.73 47.86 171.28Q45.98 170.84 44.70 170.09Q43.41 169.35 40.45 168.93Q37.48 168.51 36.79 168.12Q36.10 167.72 31.25 167.72Q26.40 167.72 25.71 168.12Q25.02 168.51 23.64 168.54Q22.25 168.56 18.99 170.19Q15.72 171.83 13.87 173.68Q12.02 175.53 10.75 178.90Q9.49 182.26 10.36 185.72Q11.22 189.18 12.68 190.64Q14.14 192.10 17.80 194.13Q21.46 196.15 31.25 198.58Q41.04 201.00 46.68 203.42Q52.31 205.84 54.56 207.70Q56.81 209.55 58.45 212.42Q60.08 215.29 60.50 216.97Q60.92 218.65 60.92 221.52Q60.92 224.39 60.52 225.08Q60.13 225.77 60.10 227.16Q60.08 228.54 58.84 231.01Q57.61 233.48 56.24 235.27Q54.88 237.05 53.20 238.31Q51.52 239.57 47.86 241.20Q44.21 242.83 40.84 243.25Q37.48 243.67 36.79 244.07Q36.10 244.46 33.72 244.46Q31.35 244.46 26.90 244.46Q22.45 244.46 21.76 244.07Q21.06 243.67 19.28 243.65Q17.50 243.62 13.94 242.43Q10.38 241.25 7.91 240.01Q5.44 238.78 2.72 236.72Q0.00 234.67 0.02 233.68Q0.05 232.69 1.46 230.27Q2.87 227.85 6.13 230.15Q9.39 232.45 14.64 234.47Q19.88 236.50 21.26 236.53Q22.65 236.55 23.34 236.95Q24.03 237.34 29.67 237.34Q35.31 237.34 36.00 236.95Q36.69 236.55 38.47 236.53Q40.25 236.50 42.33 235.66Q44.40 234.82 47.37 232.27Q50.34 229.73 51.25 227.95Q52.17 226.17 52.17 222.71Q52.17 219.24 51.25 217.46Q50.34 215.68 47.77 213.53Q45.19 211.38 43.51 210.54Q41.83 209.70 33.62 207.67Q25.42 205.65 19.48 203.67Q13.55 201.69 11.37 200.38Q9.20 199.07 6.72 196.60Q4.25 194.13 3.34 192.35Q2.42 190.57 2.00 189.28Q1.58 187.99 1.58 183.54Q1.58 179.09 2.00 177.41Q2.42 175.73 4.13 172.77Q5.83 169.80 7.22 168.44Q8.60 167.08 12.26 165.05Q15.92 163.02 18.39 162.21Q20.87 161.39 22.65 161.37Q24.43 161.34 24.95 160.97Q25.46 160.60 25.54 160.60Q25.61 160.60 32.04 160.60Z"/>
+      <path d="M132.64 161.47Q166.09 161.54 165.97 165.03Q165.84 168.51 151.90 168.51Q137.95 168.51 137.48 168.86Q137.02 169.21 136.94 192.15Q136.87 215.09 136.87 229.23Q136.87 243.37 132.54 243.45Q128.21 243.52 128.16 206.46Q128.12 169.40 127.60 168.96Q127.08 168.51 113.13 168.51Q99.19 168.51 99.11 164.95Q99.04 161.39 99.11 161.39Q99.19 161.39 132.64 161.47Z"/>
+      <path d="M215.34 161.54Q219.15 161.69 219.15 185.92Q219.15 210.15 219.54 210.84Q219.94 211.53 219.94 214.00Q219.94 216.48 220.33 217.17Q220.73 217.86 220.73 219.15Q220.73 220.43 221.54 222.51Q222.36 224.58 224.07 227.16Q225.77 229.73 227.95 231.48Q230.12 233.24 233.78 234.87Q237.44 236.50 240.01 236.53Q242.58 236.55 243.28 236.95Q243.97 237.34 245.55 236.95Q247.13 236.55 249.60 236.55Q252.08 236.55 255.44 235.29Q258.80 234.03 261.77 231.48Q264.74 228.94 266.84 225.18Q268.94 221.42 269.36 218.06Q269.78 214.69 270.17 214.00Q270.57 213.31 270.57 187.50Q270.57 161.69 274.45 161.57Q278.33 161.44 278.41 163.74Q278.48 166.04 278.48 191.65Q278.48 217.27 277.67 220.53Q276.85 223.79 275.22 227.45Q273.59 231.11 270.64 234.47Q267.70 237.84 263.15 240.33Q258.60 242.83 255.34 243.65Q252.08 244.46 244.86 244.46Q237.64 244.46 234.37 243.65Q231.11 242.83 226.56 240.33Q222.01 237.84 219.07 234.47Q216.13 231.11 214.10 226.27Q212.07 221.42 212.05 220.04Q212.03 218.65 211.63 217.96Q211.23 217.27 211.31 189.33Q211.38 161.39 211.46 161.39Q211.53 161.39 215.34 161.54Z"/>
+      <path d="M374.60 160.60Q380.24 160.60 380.93 161.00Q381.63 161.39 384.99 161.81Q388.35 162.23 393.99 165.05Q399.62 167.87 401.80 169.63Q403.98 171.38 404.05 172.37Q404.12 173.36 401.78 175.58Q399.43 177.81 395.97 175.21Q392.50 172.62 387.16 170.56Q381.82 168.51 375.00 168.51Q368.18 168.51 364.12 169.72Q360.07 170.94 358.39 171.78Q356.71 172.62 354.23 174.27Q351.76 175.93 349.29 178.40Q346.82 180.87 343.92 186.21Q341.03 191.55 340.61 194.92Q340.19 198.28 339.79 198.97Q339.40 199.66 339.79 204.91Q340.19 210.15 341.40 213.81Q342.61 217.46 344.64 220.73Q346.67 223.99 349.21 226.56Q351.76 229.13 354.23 230.79Q356.71 232.45 359.18 233.68Q361.65 234.92 364.91 235.73Q368.18 236.55 370.65 236.55Q373.12 236.55 373.81 236.95Q374.51 237.34 376.58 237.34Q378.66 237.34 379.94 236.95Q381.23 236.55 384.79 235.73Q388.35 234.92 390.03 234.08Q391.71 233.24 395.77 230.30Q399.82 227.35 401.97 229.53Q404.12 231.71 404.17 232.50Q404.22 233.29 403.21 234.38Q402.19 235.46 398.44 237.96Q394.68 240.46 388.25 242.46Q381.82 244.46 374.60 244.46Q367.38 244.46 366.69 244.07Q366.00 243.67 364.62 243.65Q363.23 243.62 359.67 242.43Q356.11 241.25 353.64 240.01Q351.17 238.78 348.69 237.12Q346.22 235.46 342.96 232.20Q339.69 228.94 336.80 223.60Q333.91 218.26 332.70 213.81Q331.49 209.36 331.49 202.53Q331.49 195.71 331.88 195.02Q332.28 194.32 332.30 192.94Q332.33 191.55 334.75 185.92Q337.17 180.28 339.23 177.41Q341.28 174.55 342.96 172.86Q344.64 171.18 347.51 169.13Q350.38 167.08 354.43 165.05Q358.48 163.02 361.35 162.21Q364.22 161.39 365.90 161.39Q367.58 161.39 368.20 161.00Q368.82 160.60 368.89 160.60Q368.97 160.60 374.60 160.60Z"/>
+      <path d="M461.38 161.54Q465.19 161.69 465.19 185.52Q465.19 209.36 465.54 209.80Q465.88 210.25 489.91 185.97Q513.94 161.69 518.74 161.57Q523.54 161.44 522.70 162.75Q521.86 164.06 505.39 181.07Q488.92 198.08 488.95 198.67Q488.97 199.27 489.89 200.65Q490.80 202.04 504.45 218.06Q518.10 234.08 522.10 238.73Q526.11 243.37 520.82 243.37Q515.53 243.37 509.99 236.65Q504.45 229.93 496.44 221.12Q488.43 212.32 488.13 211.63Q487.84 210.94 484.97 208.32Q482.10 205.70 473.67 214.05Q465.24 222.41 465.19 232.97Q465.14 243.52 461.23 243.52Q457.33 243.52 457.38 202.46Q457.43 161.39 457.50 161.39Q457.57 161.39 461.38 161.54Z"/>
+      <path d="M578.47 161.54Q582.28 161.69 582.28 202.53Q582.28 243.37 581.93 243.52Q581.59 243.67 577.98 243.52Q574.37 243.37 574.44 202.38Q574.52 161.39 574.59 161.39Q574.66 161.39 578.47 161.54Z"/>
+      <path d="M663.89 161.47Q696.94 161.54 696.82 165.03Q696.70 168.51 682.75 168.51Q668.81 168.51 668.34 168.86Q667.87 169.21 667.80 192.15Q667.72 215.09 667.72 229.23Q667.72 243.37 663.39 243.45Q659.07 243.52 659.02 206.46Q658.97 169.40 658.45 168.96Q657.93 168.51 644.38 168.51Q630.83 168.51 630.76 164.95Q630.69 161.39 630.76 161.39Q630.83 161.39 663.89 161.47Z"/>
+    </svg>
+  <h1>Grade 16 golf swings</h1>
+  <p class="soft">It takes about 3 minutes, and it helps us find out if golfers agree on what a good swing looks like.</p>
+  <ul>
+    <li>Go with your eye. There&rsquo;s no right answer, and you don&rsquo;t need to be a good golfer.</li>
+    <li>These are real people, so grade the swing, not the person.</li>
+    <li>Your grades go to Stuckit with a random number, never your name. You can delete them anytime: tap Finish.</li>
+  </ul>
+  <div class="push">
+    <button class="wide" id="start" disabled>Start grading</button>
+    <p class="soft small">By starting, you confirm you&rsquo;re 13 or older.</p>
+    <div class="links"><a href="privacy.html">Privacy</a><button data-go="credits">Video credits</button></div>
+  </div>
+</main>
+
+<main id="grade" hidden>
+  <div id="stage">
+    <video id="clip" muted loop playsinline autoplay disablepictureinpicture aria-label="A golf swing, playing on repeat"></video>
+    <span id="count"></span><div id="bar" aria-hidden="true"></div>
+    <button id="play" hidden>Tap to play</button>
+    <button id="pause"><span>Finish</span></button>
+  </div>
+  <div id="controls">
+    <h2 id="ask" tabindex="-1" aria-live="polite"></h2>
+    <div id="picks"></div>
+    <div id="under"><button id="back">Back</button><button id="cant">I can&rsquo;t tell</button></div>
+  </div>
+</main>
+
+<main id="done" class="page" hidden>
+  <svg viewBox="0 158 698 89" role="img" aria-label="Stuckit" fill="currentColor">
+      <path d="M32.04 160.60Q38.47 160.60 40.74 161.39Q43.02 162.18 44.40 162.21Q45.79 162.23 47.07 162.97Q48.36 163.72 50.24 164.16Q52.12 164.61 54.51 166.21Q56.91 167.82 56.07 170.59Q55.23 173.36 54.84 174.00Q54.44 174.64 52.09 173.19Q49.74 171.73 47.86 171.28Q45.98 170.84 44.70 170.09Q43.41 169.35 40.45 168.93Q37.48 168.51 36.79 168.12Q36.10 167.72 31.25 167.72Q26.40 167.72 25.71 168.12Q25.02 168.51 23.64 168.54Q22.25 168.56 18.99 170.19Q15.72 171.83 13.87 173.68Q12.02 175.53 10.75 178.90Q9.49 182.26 10.36 185.72Q11.22 189.18 12.68 190.64Q14.14 192.10 17.80 194.13Q21.46 196.15 31.25 198.58Q41.04 201.00 46.68 203.42Q52.31 205.84 54.56 207.70Q56.81 209.55 58.45 212.42Q60.08 215.29 60.50 216.97Q60.92 218.65 60.92 221.52Q60.92 224.39 60.52 225.08Q60.13 225.77 60.10 227.16Q60.08 228.54 58.84 231.01Q57.61 233.48 56.24 235.27Q54.88 237.05 53.20 238.31Q51.52 239.57 47.86 241.20Q44.21 242.83 40.84 243.25Q37.48 243.67 36.79 244.07Q36.10 244.46 33.72 244.46Q31.35 244.46 26.90 244.46Q22.45 244.46 21.76 244.07Q21.06 243.67 19.28 243.65Q17.50 243.62 13.94 242.43Q10.38 241.25 7.91 240.01Q5.44 238.78 2.72 236.72Q0.00 234.67 0.02 233.68Q0.05 232.69 1.46 230.27Q2.87 227.85 6.13 230.15Q9.39 232.45 14.64 234.47Q19.88 236.50 21.26 236.53Q22.65 236.55 23.34 236.95Q24.03 237.34 29.67 237.34Q35.31 237.34 36.00 236.95Q36.69 236.55 38.47 236.53Q40.25 236.50 42.33 235.66Q44.40 234.82 47.37 232.27Q50.34 229.73 51.25 227.95Q52.17 226.17 52.17 222.71Q52.17 219.24 51.25 217.46Q50.34 215.68 47.77 213.53Q45.19 211.38 43.51 210.54Q41.83 209.70 33.62 207.67Q25.42 205.65 19.48 203.67Q13.55 201.69 11.37 200.38Q9.20 199.07 6.72 196.60Q4.25 194.13 3.34 192.35Q2.42 190.57 2.00 189.28Q1.58 187.99 1.58 183.54Q1.58 179.09 2.00 177.41Q2.42 175.73 4.13 172.77Q5.83 169.80 7.22 168.44Q8.60 167.08 12.26 165.05Q15.92 163.02 18.39 162.21Q20.87 161.39 22.65 161.37Q24.43 161.34 24.95 160.97Q25.46 160.60 25.54 160.60Q25.61 160.60 32.04 160.60Z"/>
+      <path d="M132.64 161.47Q166.09 161.54 165.97 165.03Q165.84 168.51 151.90 168.51Q137.95 168.51 137.48 168.86Q137.02 169.21 136.94 192.15Q136.87 215.09 136.87 229.23Q136.87 243.37 132.54 243.45Q128.21 243.52 128.16 206.46Q128.12 169.40 127.60 168.96Q127.08 168.51 113.13 168.51Q99.19 168.51 99.11 164.95Q99.04 161.39 99.11 161.39Q99.19 161.39 132.64 161.47Z"/>
+      <path d="M215.34 161.54Q219.15 161.69 219.15 185.92Q219.15 210.15 219.54 210.84Q219.94 211.53 219.94 214.00Q219.94 216.48 220.33 217.17Q220.73 217.86 220.73 219.15Q220.73 220.43 221.54 222.51Q222.36 224.58 224.07 227.16Q225.77 229.73 227.95 231.48Q230.12 233.24 233.78 234.87Q237.44 236.50 240.01 236.53Q242.58 236.55 243.28 236.95Q243.97 237.34 245.55 236.95Q247.13 236.55 249.60 236.55Q252.08 236.55 255.44 235.29Q258.80 234.03 261.77 231.48Q264.74 228.94 266.84 225.18Q268.94 221.42 269.36 218.06Q269.78 214.69 270.17 214.00Q270.57 213.31 270.57 187.50Q270.57 161.69 274.45 161.57Q278.33 161.44 278.41 163.74Q278.48 166.04 278.48 191.65Q278.48 217.27 277.67 220.53Q276.85 223.79 275.22 227.45Q273.59 231.11 270.64 234.47Q267.70 237.84 263.15 240.33Q258.60 242.83 255.34 243.65Q252.08 244.46 244.86 244.46Q237.64 244.46 234.37 243.65Q231.11 242.83 226.56 240.33Q222.01 237.84 219.07 234.47Q216.13 231.11 214.10 226.27Q212.07 221.42 212.05 220.04Q212.03 218.65 211.63 217.96Q211.23 217.27 211.31 189.33Q211.38 161.39 211.46 161.39Q211.53 161.39 215.34 161.54Z"/>
+      <path d="M374.60 160.60Q380.24 160.60 380.93 161.00Q381.63 161.39 384.99 161.81Q388.35 162.23 393.99 165.05Q399.62 167.87 401.80 169.63Q403.98 171.38 404.05 172.37Q404.12 173.36 401.78 175.58Q399.43 177.81 395.97 175.21Q392.50 172.62 387.16 170.56Q381.82 168.51 375.00 168.51Q368.18 168.51 364.12 169.72Q360.07 170.94 358.39 171.78Q356.71 172.62 354.23 174.27Q351.76 175.93 349.29 178.40Q346.82 180.87 343.92 186.21Q341.03 191.55 340.61 194.92Q340.19 198.28 339.79 198.97Q339.40 199.66 339.79 204.91Q340.19 210.15 341.40 213.81Q342.61 217.46 344.64 220.73Q346.67 223.99 349.21 226.56Q351.76 229.13 354.23 230.79Q356.71 232.45 359.18 233.68Q361.65 234.92 364.91 235.73Q368.18 236.55 370.65 236.55Q373.12 236.55 373.81 236.95Q374.51 237.34 376.58 237.34Q378.66 237.34 379.94 236.95Q381.23 236.55 384.79 235.73Q388.35 234.92 390.03 234.08Q391.71 233.24 395.77 230.30Q399.82 227.35 401.97 229.53Q404.12 231.71 404.17 232.50Q404.22 233.29 403.21 234.38Q402.19 235.46 398.44 237.96Q394.68 240.46 388.25 242.46Q381.82 244.46 374.60 244.46Q367.38 244.46 366.69 244.07Q366.00 243.67 364.62 243.65Q363.23 243.62 359.67 242.43Q356.11 241.25 353.64 240.01Q351.17 238.78 348.69 237.12Q346.22 235.46 342.96 232.20Q339.69 228.94 336.80 223.60Q333.91 218.26 332.70 213.81Q331.49 209.36 331.49 202.53Q331.49 195.71 331.88 195.02Q332.28 194.32 332.30 192.94Q332.33 191.55 334.75 185.92Q337.17 180.28 339.23 177.41Q341.28 174.55 342.96 172.86Q344.64 171.18 347.51 169.13Q350.38 167.08 354.43 165.05Q358.48 163.02 361.35 162.21Q364.22 161.39 365.90 161.39Q367.58 161.39 368.20 161.00Q368.82 160.60 368.89 160.60Q368.97 160.60 374.60 160.60Z"/>
+      <path d="M461.38 161.54Q465.19 161.69 465.19 185.52Q465.19 209.36 465.54 209.80Q465.88 210.25 489.91 185.97Q513.94 161.69 518.74 161.57Q523.54 161.44 522.70 162.75Q521.86 164.06 505.39 181.07Q488.92 198.08 488.95 198.67Q488.97 199.27 489.89 200.65Q490.80 202.04 504.45 218.06Q518.10 234.08 522.10 238.73Q526.11 243.37 520.82 243.37Q515.53 243.37 509.99 236.65Q504.45 229.93 496.44 221.12Q488.43 212.32 488.13 211.63Q487.84 210.94 484.97 208.32Q482.10 205.70 473.67 214.05Q465.24 222.41 465.19 232.97Q465.14 243.52 461.23 243.52Q457.33 243.52 457.38 202.46Q457.43 161.39 457.50 161.39Q457.57 161.39 461.38 161.54Z"/>
+      <path d="M578.47 161.54Q582.28 161.69 582.28 202.53Q582.28 243.37 581.93 243.52Q581.59 243.67 577.98 243.52Q574.37 243.37 574.44 202.38Q574.52 161.39 574.59 161.39Q574.66 161.39 578.47 161.54Z"/>
+      <path d="M663.89 161.47Q696.94 161.54 696.82 165.03Q696.70 168.51 682.75 168.51Q668.81 168.51 668.34 168.86Q667.87 169.21 667.80 192.15Q667.72 215.09 667.72 229.23Q667.72 243.37 663.39 243.45Q659.07 243.52 659.02 206.46Q658.97 169.40 658.45 168.96Q657.93 168.51 644.38 168.51Q630.83 168.51 630.76 164.95Q630.69 161.39 630.76 161.39Q630.83 161.39 663.89 161.47Z"/>
+    </svg>
+  <h1 id="thanks">That&rsquo;s all 16. Thank you.</h1>
+  <p class="soft" id="tell" hidden></p>
+  <p id="state" role="status"></p>
+  <section id="gift" hidden>
+    <div id="box" class="shut">
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 54h80v48a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6zM60 54v54"/>
+        <g id="lid"><path fill="#000" d="M14 36h92a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V39a3 3 0 0 1 3-3zM60 36v18"/><path d="M60 36C44 36 34 28 38 20s18-2 22 16c4-18 18-24 22-16s-6 16-22 16z"/></g>
+      </svg>
+    </div>
+    <h2 id="won" tabindex="-1" role="status"></h2>
+    <p class="soft" id="won2"></p>
+  </section>
+  <form id="first" hidden novalidate>
+    <h2 id="firstHead">Want first access?</h2>
+    <p class="soft" id="firstText">Leave your email and we&rsquo;ll invite you to try video analysis first. It isn&rsquo;t stored with your grades.</p>
+    <input id="email" type="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" inputmode="email">
+    <button class="wide" id="join">Get first access</button>
+    <p id="joined" role="status"></p>
+  </form>
+  <div class="push">
+    <p id="extra" hidden></p>
+    <button class="wide" id="keep" hidden>Keep grading</button>
+    <a class="wide line" id="app" href="https://apps.apple.com/app/id6833326120">Free tempo app for Apple Watch</a>
+    <a class="wide line" id="follow" href="https://www.instagram.com/stuckit.golf/">Follow @stuckit.golf</a>
+    <div class="links"><button id="review">Change my grades</button><button id="wipe">Delete my grades</button><a href="privacy.html">Privacy</a><button data-go="credits">Video credits</button></div>
+  </div>
+</main>
+
+<main id="credits" class="page" hidden>
+  <h1>Video credits</h1>
+  <p class="soft">Every clip was cropped, trimmed and had the golfer&rsquo;s head blurred.</p>
+  <ul id="list"></ul>
+  <p class="soft">U.S. military footage appears here. That doesn&rsquo;t mean the Department of Defense endorses Stuckit. No golfer or creator listed here endorses it either.</p>
+  <div class="push"><button class="wide" id="close">Close</button></div>
+</main>
+<noscript><p style="padding:20px">This page needs JavaScript to play the swings.</p></noscript>
+<script>
+{
+  const KEY = 'stuckit-grades', DIR = 'grade-clips/';
+  const HOST = location.hostname === 'stuckit.golf' ? 'https://stuckit-grades.stuckit-grades.workers.dev' : '', API = HOST + '/v1/grades';
+  let COACH = /[?&]coach\b/.test(location.search);
+  const PROBLEMS = [['sway', 'Sways'], ['standsUp', 'Stands up'], ['overTheTop', 'Over the top'], ['bentArm', 'Bent lead arm'],
+    ['offBalance', 'Off balance'], ['rushed', 'Rushed'], ['noTurn', 'Doesn’t rotate'], ['other', 'Something else'], ['nothing', 'Looks good'], ['notSure', 'Not sure']];
+  const $ = (id) => document.getElementById(id);
+  const video = $('clip'), next = document.createElement('video');
+  next.muted = true; next.preload = 'auto';
+
+  const newId = () => {
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    return [...b].map((x) => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+  };
+  const shuffled = (a) => {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  let me = null, clips = [], extra = [], prize = null, at = 0, asking = 'grade', from = 'intro', sure = false;
+  try { me = JSON.parse(localStorage.getItem(KEY)); } catch (e) { me = null; }
+  if (!me || !me.install || !me.grades || !me.order || !me.forget) me = { install: newId(), order: [], grades: {}, ok: false, forget: [] };
+  me.more = me.more || []; me.second = Boolean(me.second); me.gift = me.gift || null; me.opened = me.opened || 0; me.claimed = me.claimed || 0;
+  COACH = me.coach = Boolean(me.coach) || COACH;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {  } };
+
+  const send = async (method, body) => {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
+    try {
+      const r = await fetch(API, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(COACH && method === 'POST' ? { ...body, src: 'coach' } : body), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', signal: stop.signal });
+      return r.status === 200;
+    } catch (e) { return false; } finally { clearTimeout(t); }
+  };
+  let busy = false, again = false, retry = 0;
+  const sync = async () => {
+    if (busy) { again = true; return; }
+    busy = true;
+    let ok = true;
+    do {
+      again = false;
+      while (ok && me.forget.length) { ok = await send('DELETE', { install: me.forget[0] }); if (ok) { me.forget.shift(); save(); } }
+      const batch = Object.entries(me.grades).filter(([, g]) => !g.sent), id = me.install;
+      if (ok && me.ok && batch.length) {
+        const sentAs = batch.map(([clip, g]) => ({ clip, grade: g.grade, problem: g.problem, at: g.at }));
+        ok = await send('POST', { v: 1, install: id, grades: sentAs });
+        if (ok && me.install === id) for (const s of sentAs) {
+          const g = me.grades[s.clip];
+          if (g && g.grade === s.grade && g.problem === s.problem && g.at === s.at) g.sent = true;
+        }
+        save();
+      }
+    } while (ok && again);
+    busy = false;
+    clearTimeout(retry);
+    if (!ok) retry = setTimeout(sync, 20000);
+    status(); if (!$('done').hidden) wrap();
+  };
+  const flick = document.createElement('label'), sw = document.createElement('input');
+  sw.type = 'checkbox'; sw.setAttribute('switch', ''); sw.tabIndex = -1; flick.append(sw); flick.setAttribute('aria-hidden', 'true');
+  flick.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0;pointer-events:none'; document.body.append(flick);
+  const buzz = (pattern) => { try { if (navigator.vibrate) navigator.vibrate(pattern); else if ('switch' in sw) flick.click(); } catch (e) {  } };
+
+  const due = () => (!prize || !me.order.length || !me.order.every(finished) ? 0 : list() === me.more && me.more.every(finished) ? 5 : 3);
+  let asked = false, nag = 0, tries = 0;
+  const wrap = async () => {
+    const id = me.install, want = due();
+    if (asked || !want || (me.gift && me.gift.free >= want) || me.forget.length || Object.values(me.grades).some((g) => !g.sent)) return;
+    asked = true;
+    let got = null;
+    try {
+      const r = await fetch(HOST + '/v1/gift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ install: id }), credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
+      if (r.status === 200) got = await r.json();
+    } catch (e) {  }
+    asked = false;
+    if (me.install !== id) return;
+    if (got && /^[35]-[A-Z2-9]{8}-[A-Z2-9]{8}$/.test(got.code) && (!me.gift || got.free > me.gift.free)) { me.gift = { free: got.free, code: got.code }; save(); }
+    if (!$('done').hidden) present();
+    if (me.gift && me.gift.free >= want) tries = 0;
+    else if (++tries < 15) { clearTimeout(nag); nag = setTimeout(wrap, 12000); }
+    else if (!$('done').hidden) $('won2').textContent = 'We couldn’t wrap it yet. Your grades are safe, so come back to this page later.';
+  };
+  const present = () => {
+    const want = due(), have = me.gift ? me.gift.free : 0, ready = have > me.opened, waiting = want > have, box = $('box');
+    $('gift').hidden = !want && !have;
+    if ($('gift').hidden) return;
+    const open = !ready && !waiting;
+    if (!box.classList.contains(open ? 'open' : 'shut')) { box.className = open ? 'open' : 'shut'; box.querySelectorAll('b').forEach((b) => b.remove()); }
+    let press = box.querySelector('input');
+    if (ready && !press) {
+      press = document.createElement('input'); press.type = 'checkbox'; press.setAttribute('switch', ''); press.setAttribute('role', 'button'); press.setAttribute('aria-label', 'Open your present');
+      press.onchange = unwrap; press.onkeydown = (e) => { if (e.key === 'Enter') unwrap(); }; box.append(press);
+    } else if (!ready && press) press.remove();
+    $('won').textContent = ready ? (have === 5 ? 'Your bigger present' : 'You got a present') : waiting ? (want === 5 ? 'Wrapping your bigger present…' : 'Wrapping your present…') : have + ' free swing analyses';
+    $('won2').textContent = ready ? 'Tap it to open.' : waiting ? 'This takes up to a minute. Keep this page open.' : me.claimed >= have ? 'Saved. We’ll email you when video analysis launches.' : 'Yours when video analysis launches. One present per person.';
+    const form = open && me.claimed < me.opened;
+    $('first').hidden = !form;
+    $('firstHead').textContent = have === 5 && me.claimed ? 'Use the same email' : 'Where should we send them?';
+    $('firstText').textContent = 'Leave your email to keep your ' + have + ' free analyses and get first access. It isn’t stored with your grades.';
+    $('join').textContent = 'Keep my ' + have + ' analyses';
+    $('email').hidden = $('join').hidden = false;
+    if (form) $('joined').textContent = '';
+    const offer = !ready, bigger = have === 3 && open;
+    $('keep').className = 'wide' + (form ? ' line' : '');
+    if (!me.second && extra.length) {
+      $('extra').hidden = $('keep').hidden = !offer;
+      $('extra').textContent = bigger ? 'Want a bigger present? Grade the ' + extra.length + ' extra swings.' : 'Want to grade more? There are ' + extra.length + ' extra swings. Stop anytime.';
+    }
+  };
+  const unwrap = () => {
+    if (!me.gift || me.opened >= me.gift.free) return;
+    me.opened = me.gift.free; save();
+    if (navigator.vibrate) buzz([18, 40, 18, 40, 45]);
+    present();
+    for (let i = 0; i < 22; i++) {
+      const b = document.createElement('b'), a = Math.random() * 6.283, d = 70 + Math.random() * 90;
+      b.style.setProperty('--x', Math.cos(a) * d + 'px'); b.style.setProperty('--y', Math.sin(a) * d - 40 + 'px'); b.style.setProperty('--r', Math.random() * 720 - 360 + 'deg');
+      $('box').append(b);
+    }
+    for (const id of ['won', 'won2', 'first', 'extra', 'keep']) { $(id).classList.remove('up'); void $(id).offsetWidth; $(id).classList.add('up'); }
+    $('won').focus({ preventScroll: true });
+  };
+  addEventListener('online', sync);
+  const leave = () => {
+    const g = me.ok ? Object.entries(me.grades).filter(([, x]) => !x.sent) : [];
+    if (busy && g.length) send('POST', { v: 1, install: me.install, grades: g.map(([clip, x]) => ({ clip, grade: x.grade, problem: x.problem, at: x.at })) });
+    else sync();
+  };
+  addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else if (!$('grade').hidden) play(); });
+
+  const show = (name) => {
+    for (const m of document.querySelectorAll('main')) m.hidden = m.id !== name;
+    if (name !== 'grade') video.pause();
+    scrollTo(0, 0);
+  };
+  const list = () => (me.second && extra.length && me.order.every(finished) ? me.more : me.order);
+  const end = () => {
+    const l = list(), two = l === me.more, offer = !two && extra.length > 0 && l.every(finished);
+    const left = l.filter((id) => !finished(id)).length, n = (two ? me.order.length : 0) + l.length - left;
+    $('thanks').textContent = !left ? 'That’s all ' + n + '. Thank you.' : n ? 'Thank you. You graded ' + n + '.' : 'Nothing graded yet';
+    $('tell').textContent = two && left ? (left === 1 ? 'There’s one swing left' : 'There are ' + left + ' more') + (prize ? ' until your bigger present.' : ' if you want to keep going.') + ' Your first ' + me.order.length + ' already count.'
+      : left ? (left === 1 ? 'There’s one swing left. ' : 'There are ' + left + ' more. ') + 'Each one takes about 10 seconds, and a full set helps us most.'
+      : '';
+    $('tell').hidden = !left;
+    $('keep').textContent = offer ? 'Grade more swings' : two ? 'Keep grading' : n ? 'Grade one more' : 'Start grading'; $('keep').hidden = !left && !offer;
+    $('extra').textContent = 'Want to grade more? There are ' + extra.length + ' extra swings. Stop anytime.'; $('extra').hidden = !offer;
+    $('first').hidden = $('follow').hidden = Boolean(left) && !two;
+    $('review').hidden = Boolean(left); $('wipe').hidden = !Object.keys(me.grades).length;
+    $('keep').className = 'wide';
+    if (prize) present();
+    show('done'); status(); wrap();
+  };
+  const status = () => {
+    const waiting = me.forget.length || Object.values(me.grades).some((g) => !g.sent);
+    $('state').textContent = $('done').hidden ? '' : waiting ? (me.forget.length ? 'Still deleting. Keep this page open.' : 'Still sending your grades. Keep this page open.')
+      : Object.keys(me.grades).length ? 'Your grades are saved.' : me.ok ? '' : 'Your grades are deleted.';
+  };
+  const play = () => { const p = video.play(); if (p) p.then(() => { $('play').hidden = true; }, () => { $('play').hidden = !video.paused; }); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const slide = () => { if (!still.matches && video.animate) video.animate([{ opacity: 0, transform: 'translateX(calc(-50% + 36px))' }, { opacity: 1, transform: 'translateX(-50%)' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' }); };
+  const file = (id) => DIR + id + '.mp4';
+
+  const buttons = (kind, items, chosen, pick) => {
+    const key = list()[at] + kind;
+    $('picks').className = kind + ($('picks').dataset.key === key ? '' : ' fresh'); $('picks').dataset.key = key;
+    $('picks').replaceChildren(...items.map(([value, label], n) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String(value === chosen));
+      if (kind === 'ten') b.setAttribute('aria-label', label + ' out of 10');
+      b.style.setProperty('--n', n);
+      b.onclick = () => { buzz(12); pick(value); };
+      return b;
+    }));
+  };
+  const draw = (focus) => {
+    const l = list(), id = l[at], g = me.grades[id];
+    while ($('bar').children.length > l.length) $('bar').lastChild.remove();
+    while ($('bar').children.length < l.length) $('bar').append(document.createElement('i'));
+    l.forEach((x, i) => { $('bar').children[i].className = finished(x) || i === at ? 'on' : ''; });
+    const left = l.filter((x) => !finished(x)).length;
+    $('count').textContent = (at + 1) + ' of ' + l.length + (reviewing ? '' : left === l.length / 2 ? ' · Halfway' : left === 1 ? ' · Last one' : '');
+    if (video.dataset.id !== id) { video.dataset.id = id; video.src = file(id); play(); slide(); }
+    const after = l[at + 1];
+    if (after && next.dataset.id !== after) { next.dataset.id = after; next.src = file(after); }
+    if (asking === 'grade') {
+      $('ask').textContent = 'How good is this swing?';
+      buttons('ten', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [n, String(n)]), g ? g.grade : 0, (n) => set(n, g ? g.problem : null, 'problem'));
+    } else {
+      $('ask').textContent = 'What’s the biggest problem?';
+      buttons('two', PROBLEMS, g.problem, (p) => set(g.grade, p, 'next'));
+    }
+    clearTimeout(hold); $('cant').disabled = false;
+    if (prize && l === me.more && asking === 'grade' && !g) {
+      const locked = [...$('picks').children, $('cant')];
+      for (const b of locked) b.disabled = true;
+      hold = setTimeout(() => { for (const b of locked) b.disabled = false; }, 2000);
+    }
+    $('cant').hidden = asking !== 'grade';
+    $('back').style.visibility = at || asking === 'problem' ? 'visible' : 'hidden';
+    if (focus) $('ask').focus({ preventScroll: true });
+  };
+  const set = (grade, problem, then) => {
+    const l = list(), old = me.grades[l[at]];
+    if (!old || old.grade !== grade || old.problem !== problem) me.grades[l[at]] = { grade, problem, at: Math.floor(Date.now() / 1000), sent: false };
+    save();
+    sync();   // every tap goes to the server at once, the grade too, not only after the problem
+    if (then === 'problem') { asking = 'problem'; draw(true); return; }
+    asking = 'grade';
+    const open = l.findIndex((id, i) => i > at && !finished(id)), any = l.findIndex((id) => !finished(id));
+    if (reviewing && at + 1 < l.length) at += 1;
+    else if (open >= 0) at = open;
+    else if (any >= 0) at = any;
+    else { reviewing = false; end(); return; }
+    draw(true);
+  };
+  let reviewing = false, hold = 0;
+  const finished = (id) => { const g = me.grades[id]; return Boolean(g && (g.grade === null || g.problem)); };
+  const begin = () => {
+    const open = list().findIndex((id) => !finished(id));
+    if (open < 0) end(); else { at = open; asking = 'grade'; show('grade'); video.dataset.id = ''; draw(); }
+    sync();
+  };
+
+  $('start').onclick = () => { me.ok = true; save(); begin(); };
+  $('play').onclick = play;
+  $('pause').onclick = () => { reviewing = false; end(); };
+  $('keep').onclick = () => {
+    if (!me.second && extra.length && me.order.every(finished)) { me.second = true; me.more = shuffled(extra.map((c) => c.id)); save(); }
+    begin();
+  };
+  $('cant').onclick = () => set(null, null, 'next');
+  $('back').onclick = () => { if (asking === 'problem') asking = 'grade'; else at -= 1; draw(true); };
+  $('review').onclick = () => { reviewing = true; at = 0; asking = 'grade'; show('grade'); video.dataset.id = ''; draw(true); };
+  $('wipe').onclick = () => {
+    if (!sure) { sure = true; $('wipe').textContent = 'Tap again to delete'; setTimeout(() => { sure = false; $('wipe').textContent = 'Delete my grades'; }, 5000); return; }
+    me = { install: newId(), order: shuffled(clips.map((c) => c.id)), grades: {}, more: [], second: false, gift: null, opened: 0, claimed: 0, ok: false, coach: COACH, forget: [...me.forget, me.install] };
+    save(); $('thanks').textContent = 'Deleted'; $('review').hidden = $('wipe').hidden = $('keep').hidden = $('extra').hidden = $('tell').hidden = $('first').hidden = $('gift').hidden = true;
+    status(); sync();
+  };
+  for (const b of document.querySelectorAll('[data-go=credits]')) b.onclick = () => { from = b.closest('main').id; show('credits'); };
+  $('first').onsubmit = (e) => {
+    e.preventDefault();
+    const box = $('email'), say = (t) => { $('joined').textContent = t; }, email = box.value.trim();
+    if (!email || !box.checkValidity()) { say('Enter a valid email.'); box.focus(); return; }
+    const free = prize ? me.opened : 0, code = free && me.gift ? me.gift.code : '';
+    const done = () => {
+      buzz(18);
+      if (free) { me.claimed = free; save(); present(); } else { say('You’re on the list.'); box.hidden = $('join').hidden = true; }
+    };
+    if (location.hostname !== 'stuckit.golf') { done(); if (!free) say('Preview only: nothing was sent.'); return; }
+    $('join').disabled = true; say('Sending…');
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfdR_bgm5HGrA3LZTePyww1RbaPbHTL-lc4SPpFuUxiHKcF1A/formResponse',
+      { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', body: new URLSearchParams({ 'entry.1771325640': email, ...(code ? { [prize.entry]: code } : {}) }) })
+      .then(done, () => say('That didn’t go through. Try again, or email support@stuckit.golf.'))
+      .finally(() => { $('join').disabled = false; });
+  };
+  $('close').onclick = () => { show(from); status(); };
+
+  fetch(DIR + 'clips.json').then((r) => r.json()).then((d) => {
+    clips = d.clips; extra = d.more || []; prize = d.gift || null;
+    const ids = clips.map((c) => c.id), kept = me.order.filter((id) => ids.includes(id));
+    me.order = [...kept, ...shuffled(ids.filter((id) => !kept.includes(id)))];
+    const more = extra.map((c) => c.id);
+    if (me.second && extra.length) { const had = me.more.filter((id) => more.includes(id)); me.more = [...had, ...shuffled(more.filter((id) => !had.includes(id)))]; }
+    for (const id of Object.keys(me.grades)) if (!ids.includes(id) && !more.includes(id) && !me.more.includes(id)) delete me.grades[id];
+    save();
+    $('list').replaceChildren(...[...clips, ...extra].map((c) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.textContent = c.credit; a.href = c.source; a.rel = 'noopener'; li.append(a);
+      if (c.licence) { const l = document.createElement('a'); l.textContent = 'Licence'; l.href = c.licence; l.rel = 'noopener'; li.append(' ', l); }
+      return li;
+    }));
+    $('start').disabled = false;
+    if (me.ok) begin(); else if (me.forget.length) sync();
+  }).catch(() => { $('start').textContent = 'Couldn’t load. Refresh to try again.'; });
+}
+</script>
+</body>
+</html>
